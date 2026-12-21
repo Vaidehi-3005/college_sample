@@ -1,0 +1,102 @@
+:root {
+  /* Common Typography Tokens */
+  --font-heading: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI',
+    sans-serif;
+  --font-subheading: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* Brand & Surface Colors */
+  --color-brand: #214fd8;
+  --color-brand-bright: #2b60f2;
+  --color-brand-dark: #1841ba;
+  --color-gold: #ffca28;
+  --color-gold-soft: #ffe58f;
+  --color-heading: #0f172a;
+  --color-subheading: #475569;
+  --color-body: #334155;
+  --color-border: #e5ebf4;
+  --color-surface: #ffffff;
+  --color-bg-soft: #f2f6fd;
+  --color-bg-page: #f4f7fd;
+  --color-live: #e53945;
+
+  /* Radii & Shadows */
+  --radius-card: 20px;
+  --radius-pill: 9999px;
+  --shadow-card: 0 10px 30px -12px rgba(24, 52, 120, 0.12),
+    0 2px 6px rgba(15, 23, 42, 0.04);
+  --shadow-badge: 0 10px 26px -6px rgba(28, 56, 128, 0.14),
+    0 2px 6px rgba(15, 23, 42, 0.05);
+  --shadow-button: 0 10px 24px -6px rgba(33, 79, 216, 0.42);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  color: var(--color-body);
+  background-color: var(--color-bg-page);
+  background-image:
+    radial-gradient(circle at 8% 12%, rgba(213, 226, 255, 0.5) 0%, transparent 38%),
+    radial-gradient(circle at 92% 14%, rgba(216, 229, 255, 0.5) 0%, transparent 40%),
+    radial-gradient(circle at 86% 88%, rgba(219, 232, 255, 0.5) 0%, transparent 42%),
+    radial-gradient(circle at 12% 90%, rgba(225, 236, 255, 0.45) 0%, transparent 40%),
+    linear-gradient(180deg, #f8faff 0%, #f3f7ff 52%, #f9fbff 100%);
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Common Heading & Subheading Font Utilities */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.heading-font {
+  font-family: var(--font-heading);
+  letter-spacing: -0.025em;
+  color: var(--color-heading);
+  margin: 0;
+}
+
+.subheading-font {
+  font-family: var(--font-subheading);
+  letter-spacing: -0.008em;
+  color: var(--color-subheading);
+}
+
+.body-font {
+  font-family: var(--font-body);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}

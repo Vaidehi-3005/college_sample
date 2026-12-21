@@ -1,0 +1,604 @@
+.page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: transparent;
+}
+
+.main {
+  flex: 1;
+  width: 100%;
+  padding: 52px 10px 68px;
+}
+
+/* ---------- Top Header with Floating Badges ---------- */
+.heroHeader {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(340px, 540px) auto;
+  justify-content: center;
+  align-items: center;
+  gap: 28px;
+  max-width: 1120px;
+  margin: 0 auto 44px;
+}
+
+.center {
+  text-align: center;
+  z-index: 2;
+}
+
+.title {
+  font-size: clamp(2.35rem, 4.6vw, 3.6rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.032em;
+  color: #111827;
+  margin-bottom: 14px;
+}
+
+.highlight {
+  position: relative;
+  display: inline-block;
+  z-index: 1;
+  padding: 0 6px;
+}
+
+.highlight::before {
+  content: '';
+  position: absolute;
+  left: -4px;
+  right: -4px;
+  bottom: 2px;
+  height: 92%;
+  background: linear-gradient(96deg, #ffe799 0%, #ffdf80 65%, #ffe9a8 100%);
+  border-radius: 10px 14px 12px 8px;
+  transform: rotate(-1.5deg);
+  z-index: -1;
+  opacity: 0.85;
+}
+
+.subtitle {
+  max-width: 470px;
+  margin: 0 auto;
+  font-size: clamp(0.95rem, 1.25vw, 1.05rem);
+  line-height: 1.56;
+  color: #4b5563;
+}
+
+/* Floating Badges */
+.badges {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  z-index: 2;
+}
+
+.badgesLeft {
+  align-items: flex-end;
+}
+
+.badgesRight {
+  align-items: flex-start;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  background: #ffffff;
+  border: 1px solid rgba(226, 234, 246, 0.95);
+  border-radius: 11px;
+  box-shadow: var(--shadow-badge);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #1e293b;
+  white-space: nowrap;
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.badge:hover {
+  transform: translateY(-2px) rotate(0deg);
+  box-shadow: 0 14px 28px -6px rgba(28, 56, 128, 0.2);
+}
+
+.badgeIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.iconGold {
+  display: inline-flex;
+  color: #f5b301;
+}
+
+.iconGreen {
+  display: inline-flex;
+  color: #22a055;
+}
+
+.iconBlue {
+  display: inline-flex;
+  color: #3b6fd8;
+}
+
+.badgeFounded {
+  margin-right: 0;
+  transform: rotate(-3deg);
+}
+
+.badgeAccredited {
+  margin-right: 48px;
+  transform: rotate(1.5deg);
+}
+
+.badgeRatio {
+  margin-left: 0;
+  margin-right: 10px;
+  transform: rotate(-2.5deg);
+}
+
+.badgeInnovator {
+  margin-left: 4px;
+  transform: rotate(-2.5deg);
+}
+
+.badgeAlumni {
+  margin-left: 28px;
+  transform: rotate(2deg);
+}
+
+/* ---------- 3-Column Bento Grid ---------- */
+.bento {
+  display: grid;
+  grid-template-columns: 1.9fr 0.96fr 1fr;
+  gap: 18px;
+  align-items: stretch;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 28px;
+}
+
+.colLeft,
+.colMid,
+.colRight {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.card {
+  position: relative;
+  border-radius: var(--radius-card);
+  background: #ffffff;
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 34px -14px rgba(24, 52, 120, 0.18),
+    0 4px 10px rgba(15, 23, 42, 0.05);
+}
+
+.cardTitle {
+  font-size: 16.5px;
+  font-weight: 700;
+  color: #111827;
+  margin-bottom: 10px;
+}
+
+.inlineLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--color-brand);
+  transition: gap 0.18s ease, opacity 0.18s ease;
+}
+
+.inlineLink:hover {
+  gap: 9px;
+  opacity: 0.85;
+}
+
+/* Left Column: Mission Card */
+.cardMission {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.missionMedia {
+  position: relative;
+  width: 100%;
+  height: 238px;
+  overflow: hidden;
+  background: #dbe4f2;
+}
+
+.missionImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 26%;
+}
+
+.mediaPill {
+  position: absolute;
+  top: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 13px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(8px);
+  color: #1e293b;
+  font-size: 12px;
+  font-weight: 600;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12);
+}
+
+.mediaPillLeft {
+  left: 14px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+.mediaPillRight {
+  right: 14px;
+}
+
+.missionBody {
+  padding: 22px 24px 20px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.missionTitle {
+  font-size: clamp(1.35rem, 2vw, 1.65rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: #111827;
+  margin-bottom: 10px;
+}
+
+.missionText {
+  font-size: 14.5px;
+  line-height: 1.56;
+  color: #4b5563;
+  margin: 0 0 18px;
+  max-width: 560px;
+}
+
+.pillarTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: auto;
+}
+
+.pillarTag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  border: 1px solid #e2eaf6;
+  background: #f8fafd;
+  color: #334155;
+  font-size: 12.5px;
+  font-weight: 500;
+}
+
+/* Left Column: Journey Timeline */
+.cardJourney {
+  padding: 22px 24px;
+}
+
+.timeline {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin: 14px 0 18px;
+}
+
+.milestone {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.milestoneYear {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 14px;
+  font-weight: 800;
+  color: #111827;
+}
+
+.milestoneDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-brand);
+  flex-shrink: 0;
+}
+
+.milestoneText {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.48;
+  color: #4b5563;
+}
+
+/* Middle Column: Yellow At A Glance Card */
+.cardGlance {
+  background: linear-gradient(155deg, #ffd43b 0%, #ffc21c 100%);
+  border-color: rgba(235, 178, 0, 0.3);
+  padding: 22px 22px 20px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.glanceTitle {
+  font-size: 16px;
+  font-weight: 700;
+  color: #161c26;
+  margin-bottom: 18px;
+}
+
+.glanceList {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-bottom: 18px;
+}
+
+.glanceItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.glanceIcon {
+  width: 26px;
+  height: 26px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #1a202c;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.glanceValue {
+  font-size: 23px;
+  font-weight: 800;
+  line-height: 1.1;
+  color: #111827;
+}
+
+.glanceLabel {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: rgba(22, 28, 38, 0.78);
+  margin-top: 2px;
+}
+
+.glancePill {
+  margin-top: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: rgba(255, 245, 196, 0.65);
+  color: #1f2937;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* Middle Column: Accreditation Card */
+.cardAccreditation {
+  padding: 20px 20px 22px;
+}
+
+.accreditationList {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin-top: 12px;
+}
+
+.accItem {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #1f2937;
+}
+
+.accItemGold {
+  background: #fff7dc;
+  border: 1px solid #fae8a8;
+}
+
+.accItemGreen {
+  background: #ecfaf2;
+  border: 1px solid #cdeedd;
+}
+
+/* Right Column: President Card */
+.cardPresident {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.presidentMedia {
+  width: 100%;
+  height: 180px;
+  overflow: hidden;
+  background: #e2e8f0;
+}
+
+.presidentImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 18%;
+}
+
+.presidentBody {
+  padding: 18px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.quote {
+  margin: 0 0 10px;
+  font-size: 13.5px;
+  line-height: 1.56;
+  color: #475569;
+}
+
+.quoteAuthor {
+  margin: 0 0 14px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #334155;
+}
+
+.presidentBody .inlineLink {
+  margin-top: auto;
+}
+
+/* Right Column: Experience Campus Card */
+.cardExperience {
+  display: flex;
+  flex-direction: column;
+}
+
+.expMedia {
+  width: 100%;
+  height: 120px;
+  overflow: hidden;
+  background: #dbe4f2;
+}
+
+.expImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.expBody {
+  padding: 16px 20px 20px;
+}
+
+.expText {
+  margin: 0 0 14px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #4b5563;
+}
+
+.expBtn {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 16px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #2e64f5 0%, #1d4ed8 100%);
+  color: #ffffff;
+  font-size: 13.5px;
+  font-weight: 600;
+  box-shadow: 0 8px 18px -6px rgba(33, 79, 216, 0.45);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.expBtn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 22px -6px rgba(33, 79, 216, 0.55);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1120px) {
+  .heroHeader {
+    grid-template-columns: auto minmax(320px, 460px) auto;
+    gap: 16px;
+  }
+
+  .badgeAccredited {
+    margin-right: 16px;
+  }
+
+  .badgeAlumni {
+    margin-left: 10px;
+  }
+
+  .bento {
+    grid-template-columns: 1.5fr 1fr 1fr;
+  }
+}
+
+@media (max-width: 960px) {
+  .main {
+    padding: 36px 10px 48px;
+  }
+
+  .heroHeader {
+    grid-template-columns: 1fr;
+    margin-bottom: 30px;
+  }
+
+  .badges {
+    display: none;
+  }
+
+  .bento {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 0 12px;
+  }
+
+  .colLeft {
+    grid-column: span 2;
+  }
+}
+
+@media (max-width: 640px) {
+  .bento {
+    grid-template-columns: 1fr;
+    padding: 0 4px;
+  }
+
+  .colLeft {
+    grid-column: span 1;
+  }
+
+  .missionMedia {
+    height: 200px;
+  }
+
+  .timeline {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+}
